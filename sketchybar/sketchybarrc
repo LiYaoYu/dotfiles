@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+
+################################################################################
+# Source
+################################################################################
+source "$CONFIG_DIR/colors.sh"
+source "$CONFIG_DIR/icons.sh"
+
+################################################################################
+# General
+################################################################################
+ITEM_DIR="$CONFIG_DIR/items"
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+
+FONT="Hack Nerd Font"
+FONT_SIZE=16
+
+POPUP_BACKGROUND_CORNER_WIDTH=2
+POPUP_BACKGROUND_CORNER_RADIUS=8
+
+################################################################################
+# Bar
+################################################################################
+bar=(
+    color=$BAR_COLOR
+    position=top
+    height=38
+    padding_left=10
+    padding_right=10
+    notch_width=188  # TODO
+    display=main
+    topmost=on
+)
+
+sketchybar --bar  "${bar[@]}"
+
+################################################################################
+# Defaults
+################################################################################
+defaults=(
+    icon.font="$FONT:Bold:$FONT_SIZE.0"
+    icon.color=0xffffffff
+    label.font="$FONT:Bold:$FONT_SIZE.0"
+    label.color=0xffffffff
+    padding_left=5
+    padding_right=5
+    icon.padding_left=5
+    icon.padding_right=5
+    label.padding_left=5
+    label.padding_right=5
+)
+
+sketchybar --default "${defaults[@]}"
+
+################################################################################
+# Left Side Items
+################################################################################
+source "$ITEM_DIR/apple.sh"
+source "$ITEM_DIR/spaces.sh"
+source "$ITEM_DIR/front_app.sh"
+
+################################################################################
+# Right Side Items
+################################################################################
+source "$ITEM_DIR/datetime.sh"
+source "$ITEM_DIR/battery.sh"
+source "$ITEM_DIR/volume.sh"
+source "$ITEM_DIR/bluetooth.sh"
+source "$ITEM_DIR/wifi.sh"
+
+################################################################################
+# Aerospace
+################################################################################
+sketchybar --add item aerospace_monitor left \
+           --set aerospace_monitor script="$PLUGIN_DIR/aerospace.sh" drawing=off \
+           --subscribe aerospace_monitor display_change
+
+################################################################################
+# Calendar group (date/time)
+################################################################################
+# source "$ITEM_DIR/calendar_group.sh"
+
+################################################################################
+# System group (battery, volume, wifi, bluetooth)
+################################################################################
+# source "$ITEM_DIR/system_group.sh"
+
+################################################################################
+# Refresh sketchybar
+################################################################################
+sketchybar --update
