@@ -3,11 +3,11 @@
 # Color Palette
 export BLACK=0xff181926
 export WHITE=0xffcad3f5
-export RED=0xffed8796
-export GREEN=0xffa6da95
+export RED=0xffff5f5f
+export GREEN=0xff5fff5f
 export BLUE=0xff8aadf4
-export YELLOW=0xffeed49f
-export ORANGE=0xfff5a97f
+export YELLOW=0xffffff5f
+export ORANGE=0xffffaf5f
 export MAGENTA=0xffc6a0f6
 export GREY=0xff939ab7
 export TRANSPARENT=0x00000000

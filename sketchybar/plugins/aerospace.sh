@@ -7,13 +7,13 @@ if [[ $MONITOR_CNT -eq 1 ]]; then
     if [[ $BUILTIN_CNT -eq 1 ]]; then
         AEROSPACE_OUTER_TOP_GAPS='10'
     else
-        AEROSPACE_OUTER_TOP_GAPS='48'
+        AEROSPACE_OUTER_TOP_GAPS='17'
     fi
 else
     if [[ $BUILTIN_CNT -eq 1 ]]; then
         AEROSPACE_OUTER_TOP_GAPS='[{ monitor.main = 10 }, 10]'
     else
-        AEROSPACE_OUTER_TOP_GAPS='48'
+        AEROSPACE_OUTER_TOP_GAPS='17'
     fi
 fi
 

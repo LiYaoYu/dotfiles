@@ -27,7 +27,7 @@ bar=(
     height=38
     padding_left=10
     padding_right=10
-    notch_width=188  # TODO
+    # notch_width=188  # TODO
     display=main
     topmost=on
 )
@@ -44,8 +44,8 @@ defaults=(
     label.color=0xffffffff
     padding_left=5
     padding_right=5
-    icon.padding_left=5
-    icon.padding_right=5
+    icon.padding_left=2
+    icon.padding_right=2
     label.padding_left=5
     label.padding_right=5
 )
@@ -62,13 +62,14 @@ source "$ITEM_DIR/front_app.sh"
 ################################################################################
 # Right Side Items
 ################################################################################
-source "$ITEM_DIR/control_center.sh"
-source "$ITEM_DIR/widget.sh"
 source "$ITEM_DIR/datetime.sh"
 source "$ITEM_DIR/battery.sh"
 source "$ITEM_DIR/volume.sh"
-source "$ITEM_DIR/bluetooth.sh"
 source "$ITEM_DIR/wifi.sh"
+source "$ITEM_DIR/network.sh"
+source "$ITEM_DIR/cpu.sh"
+source "$ITEM_DIR/memory.sh"
+source "$ITEM_DIR/system_labels.sh"
 
 ################################################################################
 # Aerospace
@@ -86,6 +87,13 @@ sketchybar --add item aerospace_monitor left \
 # System group (battery, volume, wifi, bluetooth)
 ################################################################################
 # source "$ITEM_DIR/system_group.sh"
+
+################################################################################
+# Groups
+################################################################################
+source "$ITEM_DIR/spaces_group.sh"
+source "$ITEM_DIR/volume_battery_group.sh"
+source "$ITEM_DIR/datetime_group.sh"
 
 ################################################################################
 # Refresh sketchybar

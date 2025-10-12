@@ -5,9 +5,10 @@ source "$CONFIG_DIR/colors.sh"
 bluetooth=(
     update_freq=10
     script="$PLUGIN_DIR/bluetooth.sh"
-    label.max_chars=7
-    label.width=80
-    scroll_texts=true
+    icon.font="$FONT:Bold:18.0"
+    icon.padding_left=2
+    icon.padding_right=2
+    label.drawing=off
 )
 
 sketchybar --add item bluetooth right \

@@ -4,12 +4,13 @@ source "$CONFIG_DIR/colors.sh"
 
 wifi=(
     script="$PLUGIN_DIR/wifi.sh"
-    label.max_chars=7
-    label.width=80
-    scroll_texts=true
+    icon.font="$FONT:Bold:18.0"
+    icon.padding_left=2
+    icon.padding_right=2
+    label.drawing=off
 )
 
 
 sketchybar --add item wifi right \
            --set wifi "${wifi[@]}" \
-           --subscribe wifi wifi_change system_woke
+           --subscribe wifi wifi_change system_woke mouse.entered mouse.exited

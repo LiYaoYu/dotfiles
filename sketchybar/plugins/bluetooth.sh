@@ -49,7 +49,7 @@ update_bluetooth() {
         if [[ $BT_CONNECTED -gt 0 ]]; then
             # Bluetooth on and connected
             BT_ICON="$BLUETOOTH_CONNECTED"
-            BT_COLOR=$GREEN
+            BT_COLOR=$BLUE
             BT_STATUS="Connected ($BT_CONNECTED device$([ $BT_CONNECTED -gt 1 ] && echo 's'))"
 
             # Get device with minimum battery percentage (only currently connected devices with battery info)
@@ -102,7 +102,7 @@ update_bluetooth() {
         else
             # Bluetooth on but not connected
             BT_ICON="$BLUETOOTH_ON"
-            BT_COLOR=$BLUE
+            BT_COLOR=$YELLOW
             BT_STATUS="On • No devices connected"
             BT_LABEL=""
         fi
@@ -115,7 +115,6 @@ update_bluetooth() {
     fi
 
     sketchybar --set $NAME icon="$BT_ICON" \
-                           label="$BT_LABEL" \
                            icon.color="$BT_COLOR"
 }
 

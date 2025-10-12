@@ -11,6 +11,7 @@ update_volume() {
         ICON="$VOLUME_0"
         VOLUME_LABEL="Mute"
         MUTE_STATUS="Muted (click to unmute)"
+        COLOR=$RED
     else
         case "$VOLUME" in
             [6-9][0-9]|100) ICON="$VOLUME_100" ;;
@@ -20,9 +21,20 @@ update_volume() {
         esac
         VOLUME_LABEL="${VOLUME}%"
         MUTE_STATUS="Unmuted (click to mute)"
+
+        # Determine color based on volume level
+        if [ "$VOLUME" -ge 70 ]; then
+            COLOR=$GREEN
+        elif [ "$VOLUME" -ge 40 ]; then
+            COLOR=$YELLOW
+        elif [ "$VOLUME" -ge 20 ]; then
+            COLOR=$ORANGE
+        else
+            COLOR=$RED
+        fi
     fi
 
-    sketchybar --set "$NAME" icon="$ICON" label="$VOLUME_LABEL"
+    sketchybar --set "$NAME" icon="$ICON" icon.color="$COLOR" label="$VOLUME_LABEL"
 }
 
 handle_scroll() {
@@ -41,7 +53,7 @@ handle_scroll() {
         return newVol"
     )
 
-    # Update display immediately with calculated icon
+    # Update display immediately with calculated icon and color
     case "$NEW_VOLUME" in
         [6-9][0-9]|100) ICON="$VOLUME_100" ;;
         [3-5][0-9]) ICON="$VOLUME_66" ;;
@@ -49,7 +61,18 @@ handle_scroll() {
         *) ICON="$VOLUME_0" ;;
     esac
 
-    sketchybar --set "$NAME" icon="$ICON" label="${NEW_VOLUME}%"
+    # Determine color based on volume level
+    if [ "$NEW_VOLUME" -ge 70 ]; then
+        COLOR=$GREEN
+    elif [ "$NEW_VOLUME" -ge 40 ]; then
+        COLOR=$YELLOW
+    elif [ "$NEW_VOLUME" -ge 20 ]; then
+        COLOR=$ORANGE
+    else
+        COLOR=$RED
+    fi
+
+    sketchybar --set "$NAME" icon="$ICON" icon.color="$COLOR" label="${NEW_VOLUME}%"
 }
 
 handle_click() {
@@ -63,6 +86,10 @@ if [ "$SENDER" = "mouse.scrolled" ]; then
     handle_scroll
 elif [ "$SENDER" = "mouse.clicked" ]; then
     handle_click
+elif [ "$SENDER" = "mouse.entered" ]; then
+    sketchybar --set "$NAME" label.drawing=on
+elif [ "$SENDER" = "mouse.exited" ]; then
+    sketchybar --set "$NAME" label.drawing=off
 elif [ "$SENDER" = "volume_change" ]; then
     update_volume
 else

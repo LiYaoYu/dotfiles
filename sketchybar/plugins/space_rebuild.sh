@@ -58,17 +58,43 @@ rebuild_workspaces() {
     )
 
     # Create workspace items for ALL workspaces on main monitor
-    for ws in $(aerospace list-workspaces --monitor "$MAIN_MONITOR"); do
+    local all_workspaces=($(aerospace list-workspaces --monitor "$MAIN_MONITOR"))
+    local count=${#all_workspaces[@]}
+
+    for i in "${!all_workspaces[@]}"; do
+        ws="${all_workspaces[$i]}"
+
         if [ "$CURRENT_WORKSPACE" = "$ws" ]; then
             SPACE_ICON_COLOR=$BLUE
         else
             SPACE_ICON_COLOR=$GREY
         fi
 
+        # Set padding based on position
+        if [ $i -eq 0 ]; then
+            # First workspace - extra left padding
+            LEFT_PAD=8
+            RIGHT_PAD=0
+        elif [ $i -eq $((count-1)) ]; then
+            # Last workspace - extra right padding
+            LEFT_PAD=0
+            RIGHT_PAD=2
+        else
+            # Middle workspaces
+            LEFT_PAD=0
+            RIGHT_PAD=0
+        fi
+
         sketchybar --add item space.$ws left \
                    --set space.$ws \
                          icon=$SPACE \
                          icon.color=$SPACE_ICON_COLOR \
+                         icon.padding_left=11 \
+                         icon.padding_right=11 \
+                         icon.y_offset=1 \
+                         padding_left=$LEFT_PAD \
+                         padding_right=$RIGHT_PAD \
+                         background.drawing=off \
                          click_script="aerospace workspace $ws" \
                          "${space_config[@]}" \
                    --move space.$ws before chevron 2>/dev/null
@@ -78,6 +104,9 @@ rebuild_workspaces() {
 
     # Update previous workspace state to current for spaces_highlight
     echo "$CURRENT_WORKSPACE" > "/tmp/sketchybar_previous_workspace"
+
+    # Rebuild the spaces group bracket
+    source "$CONFIG_DIR/items/spaces_group.sh"
 }
 
 if is_state_changed; then

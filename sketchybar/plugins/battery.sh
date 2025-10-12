@@ -27,6 +27,7 @@ update_battery() {
     if [[ "$CHARGING" != "" ]]; then
         ICON="$BATTERY_CHARGING"
         STATUS="Charging"
+        COLOR=$GREEN
         if [[ "$TIME_REMAINING" != "" ]]; then
             TIME_INFO="$TIME_REMAINING until full"
         else
@@ -39,9 +40,27 @@ update_battery() {
         else
             TIME_INFO="Time remaining unknown"
         fi
+
+        # Determine color based on battery percentage
+        if [ "$PERCENTAGE" -ge 70 ]; then
+            COLOR=$GREEN
+        elif [ "$PERCENTAGE" -ge 40 ]; then
+            COLOR=$YELLOW
+        elif [ "$PERCENTAGE" -ge 20 ]; then
+            COLOR=$ORANGE
+        else
+            COLOR=$RED
+        fi
     fi
 
-    sketchybar --set "$NAME" icon="$ICON" label="${PERCENTAGE}%"
+    sketchybar --set "$NAME" icon="$ICON" icon.color="$COLOR" label="${PERCENTAGE}%"
 }
 
-update_battery
+# Handle different events
+if [ "$SENDER" = "mouse.entered" ]; then
+    sketchybar --set "$NAME" label.drawing=on
+elif [ "$SENDER" = "mouse.exited" ]; then
+    sketchybar --set "$NAME" label.drawing=off
+else
+    update_battery
+fi
