@@ -24,10 +24,9 @@ POPUP_BACKGROUND_CORNER_RADIUS=8
 bar=(
     color=$BAR_COLOR
     position=top
-    height=38
+    height=34
     padding_left=10
     padding_right=10
-    # notch_width=188  # TODO
     display=main
     topmost=on
 )

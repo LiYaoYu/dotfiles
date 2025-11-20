@@ -16,6 +16,11 @@ end
 configWatcher = hs.pathwatcher.new(os.getenv("HOME") .. "/.hammerspoon/", reloadConfig):start()
 hs.alert.show("Hammerspoon Config Reloaded")
 
+-- Manual reload keybinding
+hs.hotkey.bind({"cmd", "ctrl"}, "R", function()
+    hs.reload()
+end)
+
 -- Helper function to check if screen is built-in
 local function isBuiltInScreen(screen)
     local name = screen:name()
@@ -33,9 +38,9 @@ local function getTopMargin(screen)
     local isBuiltIn = isBuiltInScreen(screen)
 
     if isBuiltIn and isPrimary then
-        return 12
+        return 8
     elseif not isBuiltIn and isPrimary then
-        return 15
+        return 11
     else
         return 8
     end
@@ -48,88 +53,91 @@ local GAP = 8
 -- Half Screen Tiling
 hs.hotkey.bind({"cmd"}, "I", function()
     local win = hs.window.focusedWindow()
-    local f = win:frame()
-    local screen = win:screen()
-    local max = screen:frame()
-    local TOP_MARGIN = getTopMargin(screen)
 
-    f.x = max.x + MARGIN
-    f.y = max.y + TOP_MARGIN
-    f.w = (max.w / 2) - MARGIN - (GAP / 2)
-    f.h = max.h - (MARGIN + TOP_MARGIN)
-    win:setFrame(f)
+    if win then
+        local f = win:frame()
+        local screen = win:screen()
+        local max = screen:frame()
+        local TOP_MARGIN = getTopMargin(screen)
+
+        f.x = max.x + MARGIN
+        f.y = max.y + TOP_MARGIN
+        f.w = (max.w / 2) - MARGIN - (GAP / 2)
+        f.h = max.h - (MARGIN + TOP_MARGIN)
+
+        win:setFrame(f)
+    end
 end)
 
 hs.hotkey.bind({"cmd"}, "O", function()
     local win = hs.window.focusedWindow()
-    local f = win:frame()
-    local screen = win:screen()
-    local max = screen:frame()
-    local TOP_MARGIN = getTopMargin(screen)
 
-    f.x = max.x + (max.w / 2) + (GAP / 2)
-    f.y = max.y + TOP_MARGIN
-    f.w = (max.w / 2) - MARGIN - (GAP / 2)
-    f.h = max.h - (MARGIN + TOP_MARGIN)
-    win:setFrame(f)
+    if win then
+        local f = win:frame()
+        local screen = win:screen()
+        local max = screen:frame()
+        local TOP_MARGIN = getTopMargin(screen)
+
+        f.x = max.x + (max.w / 2) + (GAP / 2)
+        f.y = max.y + TOP_MARGIN
+        f.w = (max.w / 2) - MARGIN - (GAP / 2)
+        f.h = max.h - (MARGIN + TOP_MARGIN)
+
+        win:setFrame(f)
+    end
 end)
 
 -- Third Screen Layouts
 hs.hotkey.bind({"cmd"}, ",", function()
     local win = hs.window.focusedWindow()
-    local f = win:frame()
-    local screen = win:screen()
-    local max = screen:frame()
-    local TOP_MARGIN = getTopMargin(screen)
 
-    f.x = max.x + MARGIN
-    f.y = max.y + TOP_MARGIN
-    f.w = (max.w / 3) - MARGIN - (GAP / 2)
-    f.h = max.h - (MARGIN + TOP_MARGIN)
-    win:setFrame(f)
+    if win then
+        local f = win:frame()
+        local screen = win:screen()
+        local max = screen:frame()
+        local TOP_MARGIN = getTopMargin(screen)
+
+        f.x = max.x + MARGIN
+        f.y = max.y + TOP_MARGIN
+        f.w = (max.w / 3) - MARGIN - (GAP / 2)
+        f.h = max.h - (MARGIN + TOP_MARGIN)
+
+        win:setFrame(f)
+    end
 end)
 
 
 hs.hotkey.bind({"cmd"}, ".", function()
     local win = hs.window.focusedWindow()
-    local f = win:frame()
-    local screen = win:screen()
-    local max = screen:frame()
-    local TOP_MARGIN = getTopMargin(screen)
 
-    f.x = max.x + (max.w / 3) + (GAP / 2)
-    f.y = max.y + TOP_MARGIN
-    f.w = (max.w * 2 / 3) - MARGIN - (GAP / 2)
-    f.h = max.h - (MARGIN + TOP_MARGIN)
-    win:setFrame(f)
-end)
+    if win then
+        local f = win:frame()
+        local screen = win:screen()
+        local max = screen:frame()
+        local TOP_MARGIN = getTopMargin(screen)
 
--- Minimize All Applications
-hs.hotkey.bind({"cmd", "shift"}, "M", function()
-    local allWindows = hs.window.allWindows()
-    local count = 0
+        f.x = max.x + (max.w / 3) + (GAP / 2)
+        f.y = max.y + TOP_MARGIN
+        f.w = (max.w * 2 / 3) - MARGIN - (GAP / 2)
+        f.h = max.h - (MARGIN + TOP_MARGIN)
 
-    for _, win in ipairs(allWindows) do
-        if win:isStandard() and not win:isMinimized() then
-            win:minimize()
-            count = count + 1
-        end
+        win:setFrame(f)
     end
-
-    hs.alert.show("Minimized " .. count .. " windows")
 end)
 
 -- Minimize Window
 hs.hotkey.bind({"cmd"}, "M", function()
     local win = hs.window.focusedWindow()
+
     if win then
         win:minimize()
     end
 end)
 
 -- Maximize Window
-hs.hotkey.bind({"cmd"}, "N", function()
+hs.hotkey.bind({"cmd", "shift"}, "M", function()
     local win = hs.window.focusedWindow()
+
     if win then
         local f = win:frame()
         local screen = win:screen()
@@ -140,6 +148,7 @@ hs.hotkey.bind({"cmd"}, "N", function()
         f.y = max.y + TOP_MARGIN
         f.w = max.w - (MARGIN * 2)
         f.h = max.h - (MARGIN + TOP_MARGIN)
+
         win:setFrame(f)
     end
 end)
@@ -148,6 +157,7 @@ end)
 -- h - focus window to the left
 hs.hotkey.bind({"cmd"}, "H", function()
     local win = hs.window.focusedWindow()
+
     if win then
         win:focusWindowWest()
     end
@@ -156,6 +166,7 @@ end)
 -- l - focus window to the right
 hs.hotkey.bind({"cmd"}, "L", function()
     local win = hs.window.focusedWindow()
+
     if win then
         win:focusWindowEast()
     end
@@ -164,6 +175,7 @@ end)
 -- k - focus window above
 hs.hotkey.bind({"cmd"}, "K", function()
     local win = hs.window.focusedWindow()
+
     if win then
         win:focusWindowNorth()
     end
@@ -172,6 +184,7 @@ end)
 -- j - focus window below
 hs.hotkey.bind({"cmd"}, "J", function()
     local win = hs.window.focusedWindow()
+
     if win then
         win:focusWindowSouth()
     end
