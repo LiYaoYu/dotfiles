@@ -9,20 +9,19 @@ return {
                 'markdown', 'markdown_inline', 'html', 'css', 'javascript',
                 'typescript', 'vim', 'vimdoc', 'query'
             },
-            highlight = { enable = true },
+
+            highlight = {
+                enable = true,
+                -- disable vim regex highlighting for better performance
+                additional_vim_regex_highlighting = false,
+                -- use LSP semantic tokens for Rust instead
+                disable = { "rust" },
+            },
             auto_install = false,
 
-            -- improve performance for large files
-            disable = function(lang, buf)
-                local max_filesize = 100 * 1024
-                local ok, stats = pcall(
-                    vim.loop.fs_stat, vim.api.nvim_buf_get_name(buf)
-                )
-
-                if ok and stats and stats.size > max_filesize then
-                    return true
-                end
-            end,
+            -- disable resource-intensive features
+            incremental_selection = { enable = false },
+            indent = { enable = false },
         }
     end
 }

@@ -26,7 +26,19 @@ return {
         lspconfig.bashls.setup(common_config)
         lspconfig.clangd.setup(common_config)
         lspconfig.jsonls.setup(common_config)
-        lspconfig.rust_analyzer.setup(common_config)
+
+        -- rust-analyzer with semantic tokens for syntax highlighting
+        lspconfig.rust_analyzer.setup(vim.tbl_deep_extend('force', common_config, {
+            settings = {
+                ['rust-analyzer'] = {
+                    -- enable semantic tokens for better syntax highlighting
+                    semanticHighlighting = {
+                        enable = true,
+                    },
+                },
+            },
+        }))
+
         lspconfig.pyright.setup(common_config)
 
         -- lua LSP with specific settings
