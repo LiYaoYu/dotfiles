@@ -16,19 +16,18 @@ return {
             }
         }
 
-        local lspconfig = require('lspconfig')
         local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
         local common_config = {
             capabilities = capabilities,
         }
 
-        lspconfig.bashls.setup(common_config)
-        lspconfig.clangd.setup(common_config)
-        lspconfig.jsonls.setup(common_config)
+        vim.lsp.config('bashls', common_config)
+        vim.lsp.config('clangd', common_config)
+        vim.lsp.config('jsonls', common_config)
 
         -- rust-analyzer with semantic tokens for syntax highlighting
-        lspconfig.rust_analyzer.setup(vim.tbl_deep_extend('force', common_config, {
+        vim.lsp.config('rust_analyzer', vim.tbl_deep_extend('force', common_config, {
             settings = {
                 ['rust-analyzer'] = {
                     -- enable semantic tokens for better syntax highlighting
@@ -39,10 +38,10 @@ return {
             },
         }))
 
-        lspconfig.pyright.setup(common_config)
+        vim.lsp.config('pyright', common_config)
 
         -- lua LSP with specific settings
-        lspconfig.lua_ls.setup(vim.tbl_deep_extend('force', common_config, {
+        vim.lsp.config('lua_ls', vim.tbl_deep_extend('force', common_config, {
             settings = {
                 Lua = {
                     runtime = { version = 'LuaJIT' },
@@ -55,5 +54,7 @@ return {
                 },
             },
         }))
+
+        vim.lsp.enable({ 'bashls', 'clangd', 'jsonls', 'rust_analyzer', 'pyright', 'lua_ls' })
     end
 }

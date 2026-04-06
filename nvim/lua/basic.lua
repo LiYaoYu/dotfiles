@@ -55,6 +55,9 @@ vim.api.nvim_create_autocmd("FileType", {
 -- ignore case sensitive when string search
 vim.opt.ignorecase = true
 
+-- set rounded border for all floating windows
+vim.o.winborder = 'single'
+
 -- configure diagnostic
 vim.diagnostic.config(
     {
@@ -98,7 +101,8 @@ local function show_column_guide()
     for i = 0, total_lines - 1 do
         local line = vim.api.nvim_buf_get_lines(bufnr, i, i + 1, false)[1] or ''
         local line_len = #line
-        local visual_width = vim.fn.strdisplaywidth(line)
+        local ok, visual_width = pcall(vim.fn.strdisplaywidth, line)
+        if not ok then return end
 
         if visual_width < 80 then
             vim.api.nvim_buf_set_extmark(

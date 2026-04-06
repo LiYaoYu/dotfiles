@@ -4,11 +4,6 @@ HISTSIZE=1000000
 SAVEHIST=1000000
 HISTFILE=~/.zsh_history
 
-# Set tmux color to 256
-if [ "$TERM" != "xterm-256color" ]; then
-    export TERM=xterm-256color
-fi
-
 # ZSH plugins
 zplug 'Aloxaf/fzf-tab'
 zplug 'woefe/git-prompt.zsh', use:'{git-prompt.zsh,simple.zsh}'
@@ -55,4 +50,4 @@ alias ls='ls --color=auto'
 alias vim='nvim'
 alias vimdiff='nvim -d'
 
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+source /usr/share/doc/fzf/examples/key-bindings.zsh
