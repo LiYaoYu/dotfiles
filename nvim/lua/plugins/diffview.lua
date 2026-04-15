@@ -1,6 +1,13 @@
 return {
     'dlyongemallo/diffview.nvim',
     version = '*',
+    opts = {
+        keymaps = {
+            file_panel = {
+                { 'n', '-', false },
+            },
+        },
+    },
     keys = {
         { '<F12>', function()
             local lib = require('diffview.lib')
