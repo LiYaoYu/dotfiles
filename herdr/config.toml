@@ -1,0 +1,16 @@
+onboarding = false
+
+[theme]
+name = "catppuccin"
+auto_switch = false
+
+[ui.sound]
+enabled = false
+
+# tmux opens herdr in a popup with `C-a H` (tmux/tmux.conf). While the popup is
+# open, tmux receives no keys, so herdr must handle `C-a H` itself: accept the
+# tmux prefix (ctrl+a) as an extra herdr prefix and bind prefix+shift+h to
+# detach, which closes the popup (display-popup -E).
+[keys]
+prefix = ["ctrl+b", "ctrl+a"]
+detach = ["prefix+q", "prefix+shift+h"]

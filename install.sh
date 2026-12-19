@@ -101,6 +101,17 @@ install_and_set_neovim() {
 }
 
 
+install_and_set_herdr() {
+    # skip the download when herdr is already installed (installer puts it in ~/.local/bin)
+    if ! command -v herdr >/dev/null 2>&1 && [ ! -x ~/.local/bin/herdr ]; then
+        curl -fsSL https://herdr.dev/install.sh | sh
+    fi
+
+    mkdir -p ~/.config/herdr
+    ln -fs "$(pwd)"/herdr/config.toml ~/.config/herdr/config.toml
+}
+
+
 main() {
     get_cli_arg "$@"
     init_variables
@@ -120,6 +131,9 @@ main() {
 
     echo installing and setting neovim ...
     install_and_set_neovim
+
+    echo installing and setting herdr ...
+    install_and_set_herdr
 }
 
 main "$@"
