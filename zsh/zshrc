@@ -49,6 +49,7 @@ alias history='fc -il 1'
 alias ls='ls --color=auto'
 alias vim='nvim'
 alias vimdiff='nvim -d'
+
 # Claude OAuth token, kept in ~/.zshrc.local (not in git)
 if [[ -o interactive ]]; then
     [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
