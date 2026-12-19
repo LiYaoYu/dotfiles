@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""usage: pty-focus-nudge CMD [ARG...]
+
+Run CMD in its own pty. When the outer terminal reports focus-in, shrink that pty by one column
+and restore it shortly after, so a TUI that ignores same-size SIGWINCH (`claude attach`) re-syncs
+its size. Only CMD's pty is touched, never the pane or window around it.
+"""
+import fcntl
+import os
+import pty
+import select
+import signal
+import struct
+import sys
+import termios
+import time
+import tty
+
+FOCUS_IN = b"\x1b[I"
+FOCUS_OUT = b"\x1b[O"
+FOCUS_ON = b"\x1b[?1004h"
+FOCUS_OFF = b"\x1b[?1004l"
+NUDGE_SECONDS = 0.1
+
+
+def get_size(fd):
+    rows, cols, _, _ = struct.unpack("HHHH", fcntl.ioctl(fd, termios.TIOCGWINSZ, b"\0" * 8))
+    return rows, cols
+
+
+def set_size(fd, rows, cols):
+    fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack("HHHH", rows, cols, 0, 0))
+
+
+def main(cmd):
+    if not (os.isatty(0) and os.isatty(1)):
+        os.execvp(cmd[0], cmd)
+
+    pid, master = pty.fork()
+    if pid == 0:
+        os.execvp(cmd[0], cmd)
+
+    def sync_size(*_):
+        set_size(master, *get_size(0))
+
+    sync_size()
+    signal.signal(signal.SIGWINCH, sync_size)
+
+    saved = termios.tcgetattr(0)
+    tty.setraw(0)
+    os.write(1, FOCUS_ON)
+
+    child_wants_focus = False  # shortcut: sequence split across reads is missed, upgrade if seen
+    restore_at = None
+    try:
+        while True:
+            timeout = None if restore_at is None else max(0, restore_at - time.monotonic())
+            try:
+                ready, _, _ = select.select([0, master], [], [], timeout)
+            except InterruptedError:
+                continue
+            if restore_at is not None and time.monotonic() >= restore_at:
+                sync_size()
+                restore_at = None
+            if 0 in ready:
+                data = os.read(0, 65536)
+                if not data:
+                    break
+                if FOCUS_IN in data:
+                    rows, cols = get_size(0)
+                    set_size(master, rows, cols - 1)
+                    restore_at = time.monotonic() + NUDGE_SECONDS
+                if not child_wants_focus:
+                    data = data.replace(FOCUS_IN, b"").replace(FOCUS_OUT, b"")
+                if data:
+                    os.write(master, data)
+            if master in ready:
+                try:
+                    data = os.read(master, 65536)
+                except OSError:  # EIO: child closed the pty
+                    break
+                if not data:
+                    break
+                if FOCUS_ON in data:
+                    child_wants_focus = True
+                os.write(1, data)
+    finally:
+        os.write(1, FOCUS_OFF)
+        termios.tcsetattr(0, termios.TCSADRAIN, saved)
+
+    _, status = os.waitpid(pid, 0)
+    sys.exit(os.waitstatus_to_exitcode(status))
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    main(sys.argv[1:])

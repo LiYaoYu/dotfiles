@@ -67,5 +67,13 @@ if [[ -o interactive ]]; then
     fi
 fi
 
+# Run `claude attach` through pty-focus-nudge so the TUI resyncs its size when the pane regains focus
+claude() {
+    if [[ $1 == attach ]]; then
+        HERDR_AGENT=claude pty-focus-nudge "$(whence -p claude)" "$@"
+    else
+        command claude "$@"
+    fi
+}
 
 source /usr/share/doc/fzf/examples/key-bindings.zsh

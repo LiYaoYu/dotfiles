@@ -1,0 +1,22 @@
+#!/bin/sh
+# usage: claude-nvim-attach <session-name>; start the bg session if missing, then attach.
+# Attach by id: `claude attach <name>` matches substrings, so a session named "x-tools" makes "x" ambiguous.
+name=$1
+
+find_id() {
+    claude agents --json | python3 -c '
+import json, sys
+print(next((a["id"] for a in json.load(sys.stdin) if a.get("name") == sys.argv[1]), ""))' "$name"
+}
+
+id=$(find_id)
+if [ -z "$id" ]; then
+    claude --bg --ide -n "$name"
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
+        id=$(find_id)
+        [ -n "$id" ] && break
+        sleep 0.3
+    done
+fi
+[ -n "$id" ] || { echo "claude-nvim-attach: no session named $name" >&2; exit 1; }
+exec env HERDR_AGENT=claude pty-focus-nudge claude attach "$id"
