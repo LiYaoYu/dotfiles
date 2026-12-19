@@ -49,5 +49,22 @@ alias history='fc -il 1'
 alias ls='ls --color=auto'
 alias vim='nvim'
 alias vimdiff='nvim -d'
+# Claude OAuth token, kept in ~/.zshrc.local (not in git)
+if [[ -o interactive ]]; then
+    [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+    if [[ -z $CLAUDE_CODE_OAUTH_TOKEN ]]; then
+        print -P "%F{yellow}CLAUDE_CODE_OAUTH_TOKEN is not set.%f"
+        print "  1. Run: claude setup-token   (log in via browser; ~1 year, paid plan)"
+        print "  2. Paste the printed sk-ant-oat01-... value below (saved to ~/.zshrc.local)"
+        print "  Docs: https://code.claude.com/docs/en/authentication"
+        read -rs "?Token (Enter to skip): " t; echo
+        if [[ -n $t ]]; then
+            ( umask 077; echo "export CLAUDE_CODE_OAUTH_TOKEN=$t" >> ~/.zshrc.local )
+            export CLAUDE_CODE_OAUTH_TOKEN=$t
+        fi
+        unset t
+    fi
+fi
+
 
 source /usr/share/doc/fzf/examples/key-bindings.zsh
