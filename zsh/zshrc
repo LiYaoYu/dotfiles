@@ -76,4 +76,9 @@ claude() {
     fi
 }
 
+# Attach to (or start) this directory's background session, named the same way as in Neovim
+ca() {
+    ~/.local/bin/claude-nvim-attach "$(pwd -P | LC_ALL=C sed 's/[^a-zA-Z0-9]/-/g; s/^-*//')"
+}
+
 source /usr/share/doc/fzf/examples/key-bindings.zsh
