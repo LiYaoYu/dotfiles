@@ -8,7 +8,7 @@ return {
         -- start the background session if it does not exist yet, then attach
         require("claudecode").setup({
             -- script name contains "claude" so the TermOpen autocmd below matches the buffer name
-            terminal_cmd = vim.fn.expand("~/.local/bin/claude-nvim-attach") .. " " .. name,
+            terminal_cmd = vim.fn.expand("~/.local/bin/claude-attach-or-start") .. " " .. name,
         })
 
         -- send selection and add buffer

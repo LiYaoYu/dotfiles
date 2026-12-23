@@ -101,7 +101,7 @@ install_and_set_neovim() {
 
     # used by nvim/lua/plugins/claude_code.lua as terminal_cmd
     mkdir -p ~/.local/bin
-    ln -fs "$(pwd)"/tools/claude-nvim-attach ~/.local/bin/claude-nvim-attach
+    ln -fs "$(pwd)"/tools/claude-attach-or-start ~/.local/bin/claude-attach-or-start
     ln -fs "$(pwd)"/tools/pty-focus-nudge ~/.local/bin/pty-focus-nudge
 }
 

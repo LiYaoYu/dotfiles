@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: claude-nvim-attach <session-name>; start the bg session if missing, then attach.
+# usage: claude-attach-or-start <session-name>; start the bg session if missing, then attach.
 # Attach by id: `claude attach <name>` matches substrings, so a session named "x-tools" makes "x" ambiguous.
 name=$1
 
@@ -18,5 +18,5 @@ if [ -z "$id" ]; then
         sleep 0.3
     done
 fi
-[ -n "$id" ] || { echo "claude-nvim-attach: no session named $name" >&2; exit 1; }
+[ -n "$id" ] || { echo "claude-attach-or-start: no session named $name" >&2; exit 1; }
 exec env HERDR_AGENT=claude pty-focus-nudge claude attach "$id"

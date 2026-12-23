@@ -14,7 +14,7 @@ My dotfiles for Debian/Ubuntu and Arch based Linux systems.
 | `tools/` | helper scripts, see below |
 
 ### Tools
-* `claude-nvim-attach`: used by Neovim to start (or reuse) a background Claude Code
+* `claude-attach-or-start`: used by Neovim and `ca` to start (or reuse) a background Claude Code
   session for the current directory and attach to it.
 * `pty-focus-nudge`: wraps `claude attach` so the TUI resyncs its size when the pane
   regains focus.
