@@ -14,6 +14,7 @@ return {
                 enable = true,
                 -- disable vim regex highlighting for better performance
                 additional_vim_regex_highlighting = false,
+                -- treesitter highlighting makes opening .rs files slow;
                 -- use LSP semantic tokens for Rust instead
                 disable = { "rust" },
             },

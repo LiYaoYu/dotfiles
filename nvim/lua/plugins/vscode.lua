@@ -14,11 +14,13 @@ return {
             -- disable nvim-tree background color
             disable_nvimtree_bg = true,
 
+            -- transparent editor background
+            transparent = true,
+
             -- override colors (see ./lua/vscode/colors.lua)
             color_overrides = {
-                vscBack = '',
-                vscPopupBack = '#323232',
-                vscCursorDarkDark = '#202020'
+                d_black_20 = '#323232', -- popup menu background
+                d_black_30 = '#202020', -- cursor line / column
             },
         }
 
