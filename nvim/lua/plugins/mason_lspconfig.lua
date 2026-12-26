@@ -44,7 +44,14 @@ return {
         vim.lsp.config('pyright', vim.tbl_deep_extend('force', common_config, {
             settings = { pyright = { disableOrganizeImports = true } },
         }))
-        vim.lsp.config('ruff', common_config)
+        -- pyright already reports these, so hide ruff's copy in the editor
+        vim.lsp.config('ruff', vim.tbl_deep_extend('force', common_config, {
+            init_options = { settings = { lint = { ignore = {
+                'F821', 'F822', 'PLE0117', 'PLE0118',
+                'F701', 'F702', 'F704', 'F706', 'F622', 'PLE1142',
+                'F631', 'W605', 'B015', 'B018', 'N805', 'PLE0643',
+            } } } },
+        }))
 
         -- lua LSP with specific settings
         vim.lsp.config('lua_ls', vim.tbl_deep_extend('force', common_config, {
