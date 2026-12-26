@@ -12,6 +12,7 @@ return {
                 'jsonls',
                 'rust_analyzer',
                 'pyright',
+                'ruff',
                 'lua_ls'
             }
         }
@@ -34,11 +35,16 @@ return {
                     semanticHighlighting = {
                         enable = true,
                     },
+                    check = { command = 'clippy' },
                 },
             },
         }))
 
-        vim.lsp.config('pyright', common_config)
+        -- ruff sorts imports, so pyright does not
+        vim.lsp.config('pyright', vim.tbl_deep_extend('force', common_config, {
+            settings = { pyright = { disableOrganizeImports = true } },
+        }))
+        vim.lsp.config('ruff', common_config)
 
         -- lua LSP with specific settings
         vim.lsp.config('lua_ls', vim.tbl_deep_extend('force', common_config, {
@@ -55,6 +61,6 @@ return {
             },
         }))
 
-        vim.lsp.enable({ 'bashls', 'clangd', 'jsonls', 'rust_analyzer', 'pyright', 'lua_ls' })
+        vim.lsp.enable({ 'bashls', 'clangd', 'jsonls', 'rust_analyzer', 'pyright', 'ruff', 'lua_ls' })
     end
 }
