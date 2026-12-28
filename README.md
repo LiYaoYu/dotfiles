@@ -7,7 +7,7 @@ My dotfiles for Debian/Ubuntu and Arch based Linux systems.
 | `zsh/` | zsh config with [zplug](https://github.com/zplug/zplug) plugins |
 | `tmux/` | tmux config |
 | `nvim/` | Neovim config with [lazy.nvim](https://github.com/folke/lazy.nvim) (LSP, treesitter, telescope, gitsigns, claudecode.nvim) |
-| `herdr/` | [herdr](https://herdr.dev) key config, opened in a tmux popup with `C-a H` |
+| `herdr/` | [herdr](https://herdr.dev) key config, toggled as a separate tmux session with `C-a H` |
 | `git/` | gitconfig and commit message template |
 | `kitty/` | kitty terminal config |
 | `acpi/` | ACPI event handler |
