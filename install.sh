@@ -117,6 +117,32 @@ install_and_set_herdr() {
 }
 
 
+install_and_set_claude() {
+    mkdir -p ~/.claude/skills
+
+    for skill in "$(pwd)"/claude/skills/*; do
+        [ -d "$skill" ] || continue
+        target=~/.claude/skills/"${skill##*/}"
+        # never overwrite a real directory: it may hold edits that are not in this repo
+        if [ -e "$target" ] && [ ! -L "$target" ]; then
+            echo "skip ${target}: already exists and is not a symlink"
+            continue
+        fi
+        ln -sfn "$skill" "$target"
+    done
+
+    if ! command -v claude >/dev/null 2>&1; then
+        echo "skip claude plugins: claude is not installed, rerun after installing it"
+        return
+    fi
+
+    claude plugin marketplace add 'https://github.com/DietrichGebert/ponytail.git#v5.2.0'
+    claude plugin install ponytail@ponytail
+    claude plugin marketplace add 'https://github.com/ayghri/i-have-adhd.git#839872f9d1cd634fed642b4589ce7226199cc15f'
+    claude plugin install i-have-adhd@i-have-adhd
+}
+
+
 main() {
     get_cli_arg "$@"
     init_variables
@@ -139,6 +165,9 @@ main() {
 
     echo installing and setting herdr ...
     install_and_set_herdr
+
+    echo installing and setting claude ...
+    install_and_set_claude
 }
 
 main "$@"

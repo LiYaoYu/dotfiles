@@ -11,6 +11,7 @@ My dotfiles for Debian/Ubuntu and Arch based Linux systems.
 | `git/` | gitconfig and commit message template |
 | `kitty/` | kitty terminal config |
 | `acpi/` | ACPI event handler |
+| `claude/` | Claude Code skills, linked into `~/.claude/skills`. `grilling`, `grill-with-docs` and `domain-modeling` come from [mattpocock/skills](https://github.com/mattpocock/skills), `asd-ste100` from [danyuchn/asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) (both MIT, each skill keeps its own `LICENSE`) |
 | `tools/` | helper scripts, see below |
 
 ### Tools
@@ -26,8 +27,10 @@ Clone this repository and run the installer from its root:
 ./install.sh
 ```
 It installs the required packages (needs `sudo`), then links the configs into
-`$HOME` (`~/.zshrc`, `~/.tmux.conf`, `~/.config/nvim`, `~/.config/herdr/config.toml`
-and the two scripts above into `~/.local/bin`). `~/.gitconfig` is copied, not linked.
+`$HOME` (`~/.zshrc`, `~/.tmux.conf`, `~/.config/nvim`, `~/.config/herdr/config.toml`,
+the two scripts above into `~/.local/bin` and each skill into `~/.claude/skills`).
+If `claude` is installed, it also installs the `ponytail` and `i-have-adhd` plugins, pinned to a version in `install.sh` on a fresh install (edit it there to upgrade). A machine that already has them keeps its current marketplace: run `claude plugin marketplace remove <name>` first to apply the pin.
+`~/.gitconfig` is copied, not linked.
 Supported distributions: Ubuntu, elementary, Arch and Manjaro.
 
 ## Claude Code token
